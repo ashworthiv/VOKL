@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release
+      - name: Test
+        run: cargo test
+      - name: Bundle the app (ad-hoc signed)
+        run: scripts/bundle.sh
+      - name: Lint shell scripts
+        run: brew install shellcheck && bash -n scripts/setup.sh && bash -n scripts/bundle.sh && shellcheck scripts/setup.sh scripts/bundle.sh
+      - name: Check rvc-fast sources compile
+        run: python3 -m compileall -q engine/rvc-fast/rvc_fast

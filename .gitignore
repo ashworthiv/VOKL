@@ -1,0 +1,39 @@
+# Build output
+/target
+/dist
+
+# Python (pip builds local packages in-tree: build/ and *.egg-info/)
+__pycache__/
+build/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Models and audio: never commit (voice models are personal; weights are downloaded by setup.sh)
+models/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.index
+*.safetensors
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.aif
+*.aiff
+*.ogg
+
+# Local app data / settings
+settings.json
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*.log
+

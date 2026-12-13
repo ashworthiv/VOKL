@@ -1,0 +1,21 @@
+[package]
+name = "vokl"
+version = "0.1.0"
+edition = "2021"
+description = "Local AI vocal workflow for producers: stem separation, RVC voice conversion, vocal FX and mixing"
+license = "MIT"
+readme = "README.md"
+publish = false
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+rfd = "0.15"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+dirs = "5.0"
+rodio = { version = "0.19", default-features = false, features = ["symphonia-wav", "symphonia-mp3", "symphonia-flac"] }
+
+[profile.release]
+opt-level = 3
+lto = true
