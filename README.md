@@ -4,6 +4,8 @@
 
 Everything runs locally. No uploads, no accounts, no credits, no queue. VOKL doesn't ship with any voices: **bring your own voice model** (an RVC `.pth` or `.onnx`) that you trained or have the rights to use.
 
+<p align="center"><img src="assets/demo.gif" alt="VOKL One Click: drop a song, pick your voice, press Create Cover" width="760"></p>
+
 <p align="center"><b><a href="assets/vokl-promo.mp4">▶ Watch the 1-minute VOKL video (with sound)</a></b></p>
 
 It's a native Mac app written in Rust ([egui](https://github.com/emilk/egui)), driving open-source audio tools under the hood:
